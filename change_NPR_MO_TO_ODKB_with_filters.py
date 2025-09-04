@@ -22,7 +22,7 @@ USERNAME = "admin_odkb2"
 PASSWORD = "7y6HJnb"
 
 DATE_START = "01-06-25"
-DATE_END = "31-08-25"
+DATE_END = "07-06-25"
 
 ORG_NAME = '360010 БУЗ ВО "ОДКБ №2"'
 DEPARTMENT_NAME = "00383100111012001"
@@ -348,10 +348,10 @@ while True:
             select_result.click()
             time.sleep(0.3)
             result_input = select_result.find_element(By.TAG_NAME, "input")
-            result_input.send_keys("305")
+            result_input.send_keys("304")
             time.sleep(0.3)
             result_input.send_keys(Keys.ENTER)
-            logging.info("Поле результат заполнено новым значением: 305")
+            logging.info("Поле результат заполнено новым значением: 304")
         """ else:
             driver.execute_script("arguments[0].scrollIntoView(true);", select_result)
             select_result.click()

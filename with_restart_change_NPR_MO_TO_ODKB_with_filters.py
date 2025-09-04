@@ -23,7 +23,7 @@ USERNAME = "admin_odkb2"
 PASSWORD = "7y6HJnb"
 
 DATE_START = "01-06-25"
-DATE_END = "31-08-25"
+DATE_END = "30-06-25"
 
 ORG_NAME = '360010 БУЗ ВО "ОДКБ №2"'
 DEPARTMENT_NAME = "00383100111012001"
@@ -109,24 +109,31 @@ def get_next_unprocessed_row(driver, processed_claims, timeout=60):
 
 # ================= ОСНОВНОЙ СКРИПТ =================
 def run_script():
+
+    """ main.py start_driver """
     logging.info("Запуск Chrome...")
     service = Service(ChromeDriverManager().install())
     driver = webdriver.Chrome(service=service)
     wait = WebDriverWait(driver, 15)
+
+    """ --- """
 
     try:
         # ================= 1. АВТОРИЗАЦИЯ =================
         logging.info("Открываю сайт и выполняю авторизацию...")
         driver.get(URL)
 
+        """ main.py login """
         wait.until(EC.presence_of_element_located((By.NAME, "login"))).send_keys(USERNAME)
         driver.find_element(By.NAME, "password").send_keys(PASSWORD + Keys.ENTER)
-
+        """ --- """
         time.sleep(5)
 
         # ================= 2. УСТАНОВКА ФИЛЬТРОВ =================
         logging.info("Устанавливаю фильтры поиска...")
         time.sleep(10)
+
+        """ main  findInputOnMainPage"""
 
         start_input = wait.until(EC.presence_of_element_located(
             (By.XPATH, "//label[contains(text(),'Начало')]/following::input[1]")
@@ -134,7 +141,11 @@ def run_script():
         end_input = wait.until(EC.presence_of_element_located(
             (By.XPATH, "//label[contains(text(),'Окончание')]/following::input[1]")
         ))
+
+        """  """
         start_input.clear()
+
+        """ main setInputValue """
         start_input.send_keys(DATE_START)
         end_input.clear()
         end_input.send_keys(DATE_END)
@@ -145,6 +156,7 @@ def run_script():
         for toggle in toggles[:2]:
             toggle.click()
             time.sleep(0.3)
+
 
         label = wait.until(EC.presence_of_element_located(
             (By.XPATH, "//label[contains(text(), 'Подразделение:')]")
@@ -166,7 +178,7 @@ def run_script():
         claim_counter = 0
 
         while True:
-            if (len(processed_claims) > 2480):
+            if (len(processed_claims) > 2450):
                 logging.info("✅ Все доступные талоны обработаны — работа завершена")
                 break
 
@@ -197,7 +209,7 @@ def run_script():
             if not target_row:
                 search_btn = wait.until(EC.element_to_be_clickable((By.XPATH, "//button[.//span[contains(text(),'Поиск')]]")))
                 search_btn.click()
-                time.sleep(30)
+                time.sleep(15)
                 logging.info("✅ Все доступные талоны обработаны — обновляем страницу")
                 continue
 
@@ -290,10 +302,10 @@ def run_script():
                     select_result.click()
                     time.sleep(0.3)
                     result_input = select_result.find_element(By.TAG_NAME, "input")
-                    result_input.send_keys("305")
+                    result_input.send_keys("304")
                     time.sleep(0.3)
                     result_input.send_keys(Keys.ENTER)
-                    logging.info("Поле результат заполнено новым значением: 305")
+                    logging.info("Поле результат заполнено новым значением: 304")
 
             except Exception as e:
                 logging.info(f"Поле 'Госпитализация' отсутствует или недоступно: {e}")
